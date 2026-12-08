@@ -3,15 +3,14 @@ const jwt = require("jsonwebtoken");
 const { ResponseMessage } = require("../response/responseMessages");
 const { customError } = require("../util/customError");
 const { User } = require("../models/user");
-
-require("dotenv").config();
+const { jwtSecret } = require("../util/config");
 
 const signToken = (id) => {
   return jwt.sign(
     {
       id: id,
     },
-    process.env.JWT_SECRET
+    jwtSecret
   );
 };
 

@@ -1,15 +1,14 @@
 const nodemailer = require("nodemailer");
 const { firstTimeReminder } = require("./reminderHtml");
 const jwt = require("jsonwebtoken");
-
-require("dotenv").config();
+const { jwtSecret, email, emailPassword } = require("./config");
 
 const signToken = (id) => {
   return jwt.sign(
     {
       id: id,
     },
-    process.env.JWT_SECRET
+    jwtSecret
   );
 };
 
@@ -20,8 +19,8 @@ exports.EmailTransporter = {
     transporter = nodemailer.createTransport({
       service: "gmail",
       auth: {
-        user: process.env.EMAIL,
-        pass: process.env.EMAIL_PASSWORD,
+        user: email,
+        pass: emailPassword,
       },
     });
   },
