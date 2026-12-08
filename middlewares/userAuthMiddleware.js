@@ -2,7 +2,7 @@ const jwt = require("jsonwebtoken");
 const { customError } = require("../util/customError.js");
 const { ResponseMessage } = require("../response/responseMessages.js");
 const { User } = require("../models/user.js");
-require("dotenv").config();
+const { jwtSecret } = require("../util/config");
 
 module.exports = async (req, res, next) => {
   try {
@@ -16,7 +16,7 @@ module.exports = async (req, res, next) => {
       throw customError(ResponseMessage.InvalidAuthToken, 401);
     }
 
-    let payload = jwt.verify(token, process.env.JWT_SECRET);
+    let payload = jwt.verify(token, jwtSecret);
     if (!payload) {
       throw customError(ResponseMessage.InvalidAuthToken, 401);
     }

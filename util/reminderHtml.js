@@ -1,7 +1,7 @@
-require("dotenv").config();
+const { baseUrl } = require("./config");
 
 exports.firstTimeReminder = (reminder, token) => {
-  const completeReminderUrl = `${process.env.BASE_URL}/reminder/complete-reminder?id=${reminder._id}&token=${token}`;
+  const completeReminderUrl = `${baseUrl}/reminder/complete-reminder?id=${reminder._id}&token=${token}`;
 
   return `
   <html>

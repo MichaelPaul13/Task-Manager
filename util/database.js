@@ -1,10 +1,10 @@
 const mongoose = require("mongoose");
-require("dotenv").config();
+const { mongodbConnectString } = require("./config");
 
 const database_init = (cb) => {
   mongoose.set("strictQuery", false);
 
-  mongoose.connect(process.env.MONGODB_CONNECT_STRING).then(() => {
+  mongoose.connect(mongodbConnectString).then(() => {
     cb();
   });
 
